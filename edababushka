@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Домашние рецепты — Праздничный сборник</title>
+  <meta name="description" content="50 проверенных домашних рецептов с точными граммовками к Новому году: салаты, закуски, горячее, десерты и напитки.">
+  <link rel="icon" href="images/avatar.jpg">
+  <link rel="apple-touch-icon" href="images/avatar.jpg">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Домашние рецепты — Праздничный сборник">
+  <meta property="og:description" content="50 проверенных домашних рецептов с точными граммовками, которые получаются с первого раза.">
+  <meta property="og:url" content="https://metapersona.ru/edababushka">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@500;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://yookassa.ru/integration/simplepay/css/yookassa_construct_form.css?v=1.35.0">
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      color: #2d3748;
+      background-color: #d8e2e8;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .page-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-color: #d8e2e8;
+      background-image: url('images/bg.jpg');
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .page-tint {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background: linear-gradient(180deg, rgba(216, 226, 232, 0.72) 0%, rgba(237, 242, 247, 0.88) 100%);
+      pointer-events: none;
+    }
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 32px 18px 48px;
+    }
+    .avatar-wrap {
+      display: flex;
+      justify-content: center;
+      margin-bottom: 18px;
+    }
+    .avatar {
+      width: 112px;
+      height: 112px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid #ffffff;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+    }
+    h1, h2, h3 {
+      font-family: 'Playfair Display', Georgia, serif;
+      color: #1b3b6f;
+      margin: 0 0 14px;
+      text-align: center;
+    }
+    .hero-title {
+      font-size: 27px;
+      line-height: 1.22;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+    .section-title {
+      font-size: 22px;
+      line-height: 1.25;
+      font-weight: 700;
+      margin-top: 8px;
+      margin-bottom: 14px;
+    }
+    .intro-text {
+      text-align: center;
+      font-size: 15.5px;
+      color: #2d3748;
+      margin: 0 0 22px;
+    }
+    .carousel-wrapper {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1a202c;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      margin-bottom: 22px;
+      aspect-ratio: 16 / 9;
+    }
+    .carousel-track {
+      display: flex;
+      height: 100%;
+      transition: transform 0.42s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+    .carousel-slide {
+      min-width: 100%;
+      height: 100%;
+    }
+    .carousel-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .carousel-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(255, 255, 255, 0.88);
+      color: #1a202c;
+      font-size: 18px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+      transition: background 0.2s ease, transform 0.2s ease;
+      z-index: 2;
+    }
+    .carousel-btn:hover {
+      background: #ffffff;
+    }
+    .carousel-btn.prev { left: 10px; }
+    .carousel-btn.next { right: 10px; }
+    .carousel-dots {
+      position: absolute;
+      bottom: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 7px;
+      z-index: 2;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.35);
+    }
+    .carousel-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      border: none;
+      padding: 0;
+      background: rgba(255, 255, 255, 0.5);
+      cursor: pointer;
+      transition: transform 0.2s, background 0.2s;
+    }
+    .carousel-dot.active {
+      background: #ffffff;
+      transform: scale(1.25);
+    }
+    .yoomoney-payment-form {
+      background: #ffffff !important;
+      border-radius: 24px !important;
+      padding: 26px 22px 28px 22px !important;
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07) !important;
+      border: 1px solid rgba(226, 232, 240, 0.8) !important;
+      box-sizing: border-box !important;
+      margin: 20px auto 30px auto !important;
+      max-width: 100% !important;
+      width: 100% !important;
+      font-family: inherit !important;
+      display: block !important;
+      position: relative !important;
+      overflow: hidden !important;
+    }
+    .yoomoney-payment-form .ym-block-title {
+      font-size: 13px !important;
+      font-weight: 700 !important;
+      color: #4a5568 !important;
+      text-transform: uppercase !important;
+      letter-spacing: 0.8px !important;
+      margin-bottom: 12px !important;
+      display: block !important;
+    }
+    .yoomoney-payment-form .ym-product-line {
+      display: flex !important;
+      justify-content: space-between !important;
+      align-items: center !important;
+      padding: 10px 0 14px 0 !important;
+      border-bottom: 1px dashed #e2e8f0 !important;
+      margin-bottom: 18px !important;
+    }
+    .yoomoney-payment-form .ym-product-description {
+      font-size: 15px !important;
+      color: #2d3748 !important;
+      font-weight: 600 !important;
+      line-height: 1.35 !important;
+      text-align: left !important;
+    }
+    .yoomoney-payment-form .ym-product-count {
+      color: #718096 !important;
+      margin-right: 6px !important;
+    }
+    .yoomoney-payment-form .ym-product-price {
+      font-size: 17px !important;
+      font-weight: 800 !important;
+      color: #1a202c !important;
+      white-space: nowrap !important;
+      margin-left: 12px !important;
+    }
+    .yoomoney-payment-form .ym-customer-info {
+      margin-top: 18px !important;
+      margin-bottom: 6px !important;
+    }
+    .yoomoney-payment-form .ym-input {
+      width: 100% !important;
+      box-sizing: border-box !important;
+      height: 50px !important;
+      padding: 0 16px !important;
+      font-size: 15px !important;
+      border: 1.5px solid #cbd5e0 !important;
+      border-radius: 14px !important;
+      background: #f8fafc !important;
+      color: #2d3748 !important;
+      outline: none !important;
+      transition: all 0.2s ease !important;
+      display: block !important;
+      margin-top: 6px !important;
+    }
+    .yoomoney-payment-form .ym-input:focus {
+      border-color: #2e7d32 !important;
+      background: #ffffff !important;
+      box-shadow: 0 0 0 3px rgba(46, 125, 50, 0.12) !important;
+    }
+    .yoomoney-payment-form .ym-payment-btn-block {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin-top: 22px !important;
+      padding-top: 18px !important;
+      border-top: 1px solid #edf2f7 !important;
+      position: static !important;
+      float: none !important;
+      clear: both !important;
+      width: 100% !important;
+    }
+    .yoomoney-payment-form .ym-btn-pay {
+      width: 100% !important;
+      height: 52px !important;
+      background: #2e7d32 !important;
+      color: #ffffff !important;
+      font-size: 16px !important;
+      font-weight: 700 !important;
+      border-radius: 14px !important;
+      border: none !important;
+      cursor: pointer !important;
+      display: flex !important;
+      justify-content: center !important;
+      align-items: center !important;
+      gap: 8px !important;
+      box-shadow: 0 4px 14px rgba(46, 125, 50, 0.28) !important;
+      position: static !important;
+      float: none !important;
+      margin: 0 0 14px 0 !important;
+      transition: all 0.2s ease !important;
+    }
+    .yoomoney-payment-form .ym-btn-pay:hover {
+      background: #256628 !important;
+    }
+    .yoomoney-payment-form .ym-btn-pay:active {
+      transform: scale(0.98) !important;
+    }
+    .yoomoney-payment-form .ym-logo {
+      display: block !important;
+      position: static !important;
+      float: none !important;
+      margin: 0 auto !important;
+      opacity: 0.75 !important;
+      height: 22px !important;
+      width: auto !important;
+    }
+    .ym-display-none {
+      display: none !important;
+    }
+    .info-card {
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(8px);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 22px;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      font-size: 15px;
+    }
+    .info-card p {
+      margin: 0 0 12px;
+    }
+    .info-card p:last-child {
+      margin-bottom: 0;
+    }
+    .section-list {
+      list-style: none;
+      padding: 0;
+      margin: 12px 0 16px;
+    }
+    .section-list li {
+      margin-bottom: 11px;
+    }
+    .section-list li:last-child {
+      margin-bottom: 0;
+    }
+    .benefits-list {
+      list-style: none;
+      padding: 0;
+      margin: 10px 0 0;
+    }
+    .benefits-list li {
+      margin-bottom: 8px;
+    }
+    .divider {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin: 26px 0;
+      color: #4a5568;
+      opacity: 0.7;
+    }
+    .divider::before, .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(45, 55, 72, 0.35), transparent);
+    }
+    .link-btn {
+      display: block;
+      text-decoration: none;
+      background-color: #1b3b2b;
+      color: #ffffff;
+      border-radius: 18px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: 3px 3px 1px #040404;
+      transition: transform 0.16s ease, background-color 0.2s ease;
+    }
+    .link-btn:hover {
+      background-color: #234b37;
+      transform: translateY(-1px);
+    }
+    .link-btn:active {
+      transform: translateY(1px);
+    }
+    .link-btn-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 4px;
+    }
+    .link-btn-subtitle {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.35;
+    }
+    .footer {
+      text-align: center;
+      font-size: 13px;
+      color: #4a5568;
+      line-height: 1.6;
+      margin-top: 8px;
+    }
+    .footer a {
+      color: #1b3b6f;
+      text-decoration: underline;
+      word-break: break-all;
+    }
+    @media (max-width: 480px) {
+      .hero-title { font-size: 23px; }
+      .section-title { font-size: 20px; }
+      .container { padding: 24px 14px 40px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page-bg" aria-hidden="true"></div>
+  <div class="page-tint" aria-hidden="true"></div>
+
+  <main class="container">
+    <div class="avatar-wrap">
+      <img class="avatar" src="images/avatar.jpg" alt="Edababushka">
+    </div>
+
+    <h1 class="hero-title">Домашние рецепты с точными граммовками, которые получаются с первого раза</h1>
+    <p class="intro-text">🎄 Готовимся к Новому году без суеты: ниже мой большой праздничный сборник — 50 проверенных рецептов от классического «Оливье» до рождественского гуся и медовика.</p>
+
+    <section class="carousel-wrapper" aria-label="Примеры страниц сборника">
+      <div class="carousel-track" id="carouselTrack">
+          <div class="carousel-slide"><img src="images/1.webp" alt="Страница сборника рецептов 1" loading="lazy"></div>
+          <div class="carousel-slide"><img src="images/2.webp" alt="Страница сборника рецептов 2" loading="lazy"></div>
+          <div class="carousel-slide"><img src="images/3.webp" alt="Страница сборника рецептов 3" loading="lazy"></div>
+          <div class="carousel-slide"><img src="images/4.webp" alt="Страница сборника рецептов 4" loading="lazy"></div>
+          <div class="carousel-slide"><img src="images/5.webp" alt="Страница сборника рецептов 5" loading="lazy"></div>
+      </div>
+      <button type="button" class="carousel-btn prev" id="prevSlide" aria-label="Предыдущий слайд">&#10094;</button>
+      <button type="button" class="carousel-btn next" id="nextSlide" aria-label="Следующий слайд">&#10095;</button>
+      <div class="carousel-dots" id="carouselDots">
+          <button type="button" class="carousel-dot active" data-index="0" aria-label="Слайд 1"></button>
+          <button type="button" class="carousel-dot" data-index="1" aria-label="Слайд 2"></button>
+          <button type="button" class="carousel-dot" data-index="2" aria-label="Слайд 3"></button>
+          <button type="button" class="carousel-dot" data-index="3" aria-label="Слайд 4"></button>
+          <button type="button" class="carousel-dot" data-index="4" aria-label="Слайд 5"></button>
+      </div>
+    </section>
+
+    <form class="yoomoney-payment-form" action="https://yookassa.ru/integration/simplepay/payment" method="post" accept-charset="utf-8">
+      <div class="ym-products">
+        <div class="ym-block-title ym-products-title">Заказ</div>
+        <div class="ym-product">
+          <div class="ym-product-line">
+            <span class="ym-product-description"><span class="ym-product-count">1×</span>Электронная книга «Золотая коллекция заготовок»</span>
+            <span class="ym-product-price" data-price="490" data-id="10" data-count="1">490,00&nbsp;₽</span>
+          </div>
+          <input disabled type="hidden" name="text" value="Электронная книга «Золотая коллекция заготовок»">
+          <input disabled type="hidden" name="price" value="490">
+          <input disabled type="hidden" name="quantity" value="1">
+          <input disabled type="hidden" name="paymentSubjectType" value="commodity">
+          <input disabled type="hidden" name="paymentMethodType" value="full_prepayment">
+          <input disabled type="hidden" name="tax" value="1">
+        </div>
+      </div>
+      <input value="" type="hidden" name="ym_merchant_receipt">
+
+      <div class="ym-customer-info">
+        <div class="ym-block-title">Куда отправить чек и доступ</div>
+        <input name="cps_email" class="ym-input" placeholder="Ваш Email" type="email" required value="">
+      </div>
+
+      <div class="ym-hidden-inputs">
+        <input name="shopSuccessURL" type="hidden" value="https://drive.google.com/file/d/1XNl15hNmO68VXj_0790XVrAt0nptBtmj/view?usp=drive_link">
+        <input name="shopFailURL" type="hidden" value="https://metapersona.ru/edababushka">
+      </div>
+
+      <input name="customerNumber" type="hidden" value="Золотая коллекция заготовок (электронная книга)">
+
+      <div class="ym-payment-btn-block">
+        <div class="ym-input-icon-rub ym-display-none">
+          <input name="sum" placeholder="0.00" class="ym-input ym-sum-input ym-required-input" type="number" step="any" value="490">
+        </div>
+        <button type="submit" data-text="Оплатить" class="ym-btn-pay ym-result-price">
+          <span class="ym-text-crop">Оплатить</span> <span class="ym-price-output">490,00&nbsp;₽</span>
+        </button>
+        <img src="https://yookassa.ru/integration/simplepay/img/iokassa-gray.svg?v=1.35.0" class="ym-logo" width="114" height="27" alt="ЮKassa">
+      </div>
+      <input name="shopId" type="hidden" value="1246602">
+    </form>
+
+    <section class="info-card">
+      <h2 class="section-title">💡 Как легко получить книгу после оплаты?</h2>
+      <p>Всего 3 простых шага:</p>
+      <p>1️⃣ Нажмите зелёную кнопку «Оплатить» — можно оплатить в один клик через СберБанк или любую другую карту.</p>
+      <p>2️⃣ Сразу после оплаты нажмите кнопку «Вернуться в магазин» (или подождите 5 секунд — экран переключится сам).</p>
+      <p>3️⃣ Перед вами откроется страница с книгой: её можно сразу читать с телефона или нажать «Скачать», чтобы сохранить себе навсегда.</p>
+      <p>💌 Официальный чек об оплате сразу придёт на ваш e-mail. Не переживайте: если что-то не получится нажать — напишите в службу заботы внизу страницы, и мы пришлём файл вам лично в руки!</p>
+    </section>
+
+    <section class="info-card">
+      <h2 class="section-title">📖 Что внутри книги?</h2>
+      <p>🎄 Внутри шесть больших разделов:</p>
+      <ul class="section-list">
+        <li><strong>Салаты (10 рецептов):</strong> классический «Оливье» с отварной говядиной и домашним майонезом, слоёная сельдь под шубой, «Мимоза» с неркой и крем-чизом, «Гранатовый браслет», «Цезарь» с тигровыми креветками и тёплый салат с ростбифом.</li>
+        <li><strong>Холодные закуски (12 рецептов):</strong> традиционный холодец из трёх видов мяса с хреном и другие праздничные закуски.</li>
+        <li><strong>Горячие закуски (6 рецептов):</strong> жульен с белыми грибами под сырной корочкой, русские расстегаи с красной рыбой, курник с блинными прослойками, запечённый камамбер с розмарином и мёдом, мидии под сливочно-чесночной шапочкой.</li>
+        <li><strong>Горячие блюда и гарниры (10 рецептов):</strong> рождественский гусь с кислыми яблоками и черносливом, стерлядь целиком в белом вине, говядина «Веллингтон», бефстроганов с белыми грибами, томлёная баранья нога и жаркое в горшочках.</li>
+        <li><strong>Десерты и выпечка (6 рецептов):</strong> домашний «Медовик» с черносливом, «Наполеон» с заварным кремом, «Прага», орешки с варёной сгущёнкой, печёные яблоки и десерт «Павлова».</li>
+        <li><strong>Напитки (6 рецептов):</strong> старорусский медовый сбитень, узвар с копчёной грушей, клюквенно-брусничный морс, домашняя клюковка, глинтвейн и цитрусовый пунш с игристым.</li>
+      </ul>
+      <p><strong>Почему по этому сборнику легко готовить:</strong></p>
+      <ul class="benefits-list">
+        <li>✔️ Точные граммовки каждого ингредиента — без «добавьте на глаз»</li>
+        <li>✔️ Указан выход порций и время приготовления</li>
+        <li>✔️ Подробная пошаговая технология с кулинарными хитростями для каждого блюда</li>
+      </ul>
+    </section>
+
+    <div class="divider" aria-hidden="true">&#8964;</div>
+
+    <a class="link-btn" href="https://t.me/edababushkabot" target="_blank" rel="noopener noreferrer">
+      <div class="link-btn-title">Служба заботы / Ответим на вопросы 💬</div>
+      <div class="link-btn-subtitle">Напишите нам в Telegram — поможем с оплатой и открытием книги</div>
+    </a>
+
+    <a class="link-btn" href="mailto:vladimirsm@proton.me?subject=%D0%92%D0%BE%D0%BF%D1%80%D0%BE%D1%81%20%D0%BF%D0%BE%20%D0%BA%D0%BD%D0%B8%D0%B3%D0%B5%20%D1%81%20%D1%80%D0%B5%D1%86%D0%B5%D0%BF%D1%82%D0%B0%D0%BC%D0%B8">
+      <div class="link-btn-title">Служба заботы по e-mail ✉️</div>
+      <div class="link-btn-subtitle">Нажмите на эту кнопку, чтобы отправить электронное письмо</div>
+    </a>
+
+    <div class="divider" aria-hidden="true">&#8964;</div>
+
+    <footer class="footer">
+      <p>
+        Самозанятый Поднозов Владимир Дмитриевич<br>
+        ИНН 781436919404 • <a href="mailto:vladimirsm@proton.me">vladimirsm@proton.me</a>
+      </p>
+      <p>Оплачивая заказ, вы принимаете условия:</p>
+      <p>
+        Публичная оферта:<br>
+        <a href="https://telegra.ph/Publichnaya-oferta-09-03-14" target="_blank" rel="noopener noreferrer">https://telegra.ph/Publichnaya-oferta-09-03-14</a>
+      </p>
+      <p>
+        Политика обработки данных:<br>
+        <a href="https://telegra.ph/Politika-obrabotki-personalnyh-dannyh-09-03-6" target="_blank" rel="noopener noreferrer">https://telegra.ph/Politika-obrabotki-personalnyh-dannyh-09-03-6</a>
+      </p>
+    </footer>
+  </main>
+
+  <script src="https://yookassa.ru/integration/simplepay/js/yookassa_construct_form.js?v=1.35.0"></script>
+  <script>
+    (function () {
+      var track = document.getElementById('carouselTrack');
+      var prevBtn = document.getElementById('prevSlide');
+      var nextBtn = document.getElementById('nextSlide');
+      var dotsContainer = document.getElementById('carouselDots');
+      if (!track || !dotsContainer) return;
+
+      var dots = Array.prototype.slice.call(dotsContainer.querySelectorAll('.carousel-dot'));
+      var total = dots.length;
+      var current = 0;
+      var timer = null;
+
+      function goTo(index) {
+        current = (index + total) % total;
+        track.style.transform = 'translateX(-' + (current * 100) + '%)';
+        dots.forEach(function (dot, i) {
+          dot.classList.toggle('active', i === current);
+        });
+      }
+
+      function startAuto() {
+        stopAuto();
+        timer = setInterval(function () {
+          goTo(current + 1);
+        }, 4500);
+      }
+
+      function stopAuto() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+      }
+
+      prevBtn.addEventListener('click', function () {
+        goTo(current - 1);
+        startAuto();
+      });
+
+      nextBtn.addEventListener('click', function () {
+        goTo(current + 1);
+        startAuto();
+      });
+
+      dots.forEach(function (dot) {
+        dot.addEventListener('click', function () {
+          var idx = parseInt(dot.getAttribute('data-index'), 10);
+          goTo(idx);
+          startAuto();
+        });
+      });
+
+      var startX = 0;
+      track.addEventListener('touchstart', function (e) {
+        startX = e.touches[0].clientX;
+        stopAuto();
+      }, { passive: true });
+
+      track.addEventListener('touchend', function (e) {
+        var diff = e.changedTouches[0].clientX - startX;
+        if (Math.abs(diff) > 40) {
+          goTo(diff < 0 ? current + 1 : current - 1);
+        }
+        startAuto();
+      }, { passive: true });
+
+      startAuto();
+    })();
+  </script>
+</body>
+</html>
